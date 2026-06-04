@@ -64,3 +64,36 @@ const images = [
     },
     ];
     
+
+    const gallery = document.querySelector('.gallery');
+
+    const markup = images
+      .map(({ preview, original, description }) => `
+        <li class="gallery-item">
+          <a class="gallery-link" href="${original}">
+            <img class="gallery-image" src="${preview}"
+              data-source="${original}" alt="${description}" />
+          </a>
+        </li>`)
+      .join('');
+    
+    gallery.insertAdjacentHTML('beforeend', markup);
+    
+
+
+    gallery.addEventListener('click', onGalleryClick);
+
+function onGalleryClick(event) {
+  event.preventDefault();
+
+  if (event.target.nodeName !== 'IMG') {
+    return;
+  }
+
+  const largeImageUrl = event.target.dataset.source;
+
+  const instance = basicLightbox.create(`
+    <img src="${largeImageUrl}" />
+  `);
+  instance.show();
+}
